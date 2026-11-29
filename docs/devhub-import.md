@@ -1,0 +1,11 @@
+# DevHub project catalog
+
+XA Sweep saves its project catalog in `%LOCALAPPDATA%\XA Sweep\projects.json`. Starting the app loads that saved catalog without contacting DevHub. **Import DevHub** explicitly refreshes the catalog through the authenticated local DevHub API; it does not scan, build, modify, or clean any imported project.
+
+The importer reads health, the complete project list, each exact project record, and a second complete list. The list supplies archive status; each exact record supplies its configured `path`. IDs, names, archive flags, and `updated_at` values must remain consistent throughout the read. A missing record, invalid response, failed request, changed census, or cancellation leaves the prior catalog intact. Catalog writes use a flushed temporary file and an atomic replacement. Each write holds a cross-process transaction lock and rereads the saved catalog before merging; a competing writer fails promptly with a retry message. Linked catalog files and ancestor folders are rejected before writing.
+
+DevHub projects retain stable IDs such as `devhub:27`. Repeated imports update those entries without adding duplicates. Manual entries retain separate identities, and prior DevHub entries absent from a later census are retained. Manually choosing an already registered folder returns its existing entry. Archived projects remain visible. Unconfigured, invalid, or missing paths remain visible with their status; the importer never guesses another location. Availability is checked again when loading the catalog, without rewriting the saved file.
+
+The standalone client reads the current `%LOCALAPPDATA%\XA DevHub\api\api-token-v1-21100.json` rendezvous, or the explicit `DEVHUB_TOKEN_PATH` override. It verifies the rendezvous schema, exact `http://127.0.0.1:21100` origin, running DevHub process identity, and authentication metadata. The token stays in memory and is sent only in the DevHub authentication header. Redirects, proxies, and cookies are disabled. Requests have bounded response sizes and timeouts. The client does not read the DevHub database, run the DevHub skill wrapper, or persist build commands, tokens, or other native settings.
+
+A corrupt saved catalog is reported and preserved. Repair or restore `projects.json` before retrying an import; XA Sweep does not silently replace it with an empty catalog.

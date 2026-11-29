@@ -1,0 +1,4 @@
+interface:
+  display_name: "XA Sweep"
+  short_description: "Explore project and desktop storage without deleting files"
+  default_prompt: "Use $xa-sweep to inspect my storage and project folders without deleting anything."

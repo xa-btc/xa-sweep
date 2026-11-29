@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "project_name": "XA Sweep",
+  "commands": [
+    {
+      "cwd": ".",
+      "enabled": true,
+      "name": "dotnet-core",
+      "argv": [
+        "dotnet",
+        "test",
+        "tests/XASweep.Tests.csproj",
+        "-c",
+        "Release",
+        "--nologo",
+        "--logger",
+        "trx;LogFileName=core-tests.trx",
+        "--results-directory",
+        "tests/results"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "cwd": ".",
+      "enabled": true,
+      "name": "dotnet-control",
+      "argv": [
+        "dotnet",
+        "test",
+        "tests-control/XASweep.Control.Tests.csproj",
+        "-c",
+        "Release",
+        "--nologo",
+        "--logger",
+        "trx;LogFileName=control-tests.trx",
+        "--results-directory",
+        "tests/results"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "cwd": ".",
+      "enabled": true,
+      "name": "dotnet-desktop",
+      "argv": [
+        "dotnet",
+        "test",
+        "tests-desktop/XASweep.Desktop.Tests.csproj",
+        "-c",
+        "Release",
+        "--nologo",
+        "--logger",
+        "trx;LogFileName=desktop-tests.trx",
+        "--results-directory",
+        "tests/results"
+      ],
+      "timeout_seconds": 300
+    },
+    {
+      "cwd": ".",
+      "enabled": true,
+      "name": "python-project",
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "timeout_seconds": 180
+    },
+    {
+      "cwd": ".",
+      "enabled": true,
+      "name": "python-helper",
+      "argv": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "skills/xa-sweep/scripts",
+        "-p",
+        "test_*.py",
+        "-v"
+      ],
+      "timeout_seconds": 180
+    }
+  ],
+  "inventory": {
+    "exclude": [
+      "release/**",
+      "backups/**",
+      "build/**",
+      "docs/evidence/**",
+      "**/bin/**",
+      "**/obj/**",
+      "tests/results/**"
+    ],
+    "manual_functions": []
+  },
+  "function_execution": {
+    "status": "unavailable",
+    "notes": "No current per-function collector or complete-function verification claim. Existing current functions and historical reports are retained evidence only; do not rewrite or reuse their counts as current.",
+    "required": false
+  },
+  "runner_notes": "Run the five suite commands directly or through 1. build.py. Historical traceability scripts are disabled before side effects. Timeout values are observation budgets; runners must not kill timed-out processes."
+}

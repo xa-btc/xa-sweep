@@ -1,0 +1,43 @@
+XA Sweep v1.0.0-rc.2 - 2026-10-25
+- Load desktop tool inventories on first navigation, with clear loading, empty, filtered, unavailable-path and retry messages.
+- Reset searches when switching inventory modes and prevent overlapping inventory work during scans or exports.
+- Keep scan headers current and label partial folder totals so unvisited content cannot look confirmed empty.
+- Show Git evidence in project details and make discovery fit smaller desktops.
+- Keep report exports responsive, preserve exact report identity, and retain overwrite refusal.
+- Reset module scrolling, clear stale scan summaries, and identify cached project results by their capture time.
+- Isolate local-control startup from inherited .NET hosting settings and include a portable testing guide.
+
+XA Sweep v1.0.0-rc.1 - 2026-10-25
+- Made every new finding explicitly read-only: CanRecycle is false, EligibleBytes is zero, and Files with findings counts each inventoried file's logical size once. Legacy cleanup services refuse execution.
+- Made excluded, inaccessible, changed, or budget-limited project evidence produce partial coverage with bounded warnings. Added directory, script, finding, and archive inspection limits.
+- Kept unique Python bytecode outside duplicate hashing and rejected hash evidence when file metadata changed after inventory.
+- Filtered comments, quoted call examples, and docstrings from static Python audit signals. Build/release findings remain review guidance, not proof of repeated execution or publication.
+- Validated ZIP central-directory bounds before loading entries and documented ZIP64, multi-volume, trailing-data, entry-count, and metadata-size limits. Matching ZIP metadata never authorizes removal.
+- Hardened read-only Git inspection with bounded output, disabled ambient helpers, and timeouts that leave children running naturally. Cached managed-backup ancestry checks for large folders.
+- Protected additional credential formats and SQLite sidecar files, and preserved failed catalog transaction copies for recovery.
+- Made project-to-storage conversion cancellable, counted duplicate paths once, and rejected invalid sizes without presenting them as confirmed zero.
+- Preserved catalog registrations while rejecting duplicate JSON properties and unsupported network scans. Changed project paths invalidate cached reports even when hidden by search.
+- Corrected desktop refresh lifecycle so cancelled, failed, or replaced refreshes cannot return older snapshots as new successes. Unfinished calls retain busy ownership; unvisited locations show unavailable counts.
+- Preserved already observed process metadata when the CPU sampling budget expires, with unavailable CPU and explicit partial coverage.
+- Added compact catalog/review switching below 1,420 logical window units, compact metrics on shorter windows, and vertical scrolling for smaller windows and display scaling.
+- Added standalone release version/hash/runtime metadata, packaged operating notes and runtime license notices, and source/document consistency checks. The Windows x64 release candidate is unsigned and is not published automatically.
+- Retained one fixed release output and content-addressed recovery: unchanged objects/manifests are reused, all private xapr inputs are preserved, and no automatic ZIPs or dated release copies are created.
+- Added exact running-release/build-tool guards without process termination. Automated, rendered, live, and manual acceptance evidence is maintained separately in docs/verification.md.
+
+XA Sweep v0.1.0 - 2026-10-25
+- Added a standalone read-only Windows storage toolkit with Overview, Storage explorer, AI projects, Desktop review, Apps & uninstall, and Processes pages.
+- Added drive capacity/used/free cards, bounded metadata scans, folder-size maps, numeric rankings, largest files, and folder drill-down with explicit partial coverage.
+- Added a visible searchable project list and folder-tree review with an optional flat list, filters, aggregate matching-folder totals, paged children, and file evidence details.
+- Added workspace discovery, project folder analysis, and JSON project reports.
+- Added exact-content duplicate detection, retained history review and static Python build/release auditing.
+- Added review-only matching ZIP inventories, detecting repeated payload layouts despite archive timestamp/compression differences without extracting archives.
+- Preserved all files and applications: recycling/deletion are disabled, the legacy cleanup-review route returns read_only, and the native recycler refuses execution.
+- Kept documentation, data, credentials, recovery inputs, manifest-based backups, tracked files, and unique history visible with their preservation context.
+- Added read-only installed-application registrations, sampled process CPU/memory, temporary-folder/Desktop/Downloads inventories, and aggregate Recycle Bin information with coverage limits. No uninstall, process-control, or bin-emptying actions are provided.
+- Added incremental content-addressed source/document recovery and 1. build.py without per-build ZIP duplication.
+- Added the XS application icon using the same deterministic XA design as Codex LB.
+- Added saved manual/DevHub project catalogs with missing-folder visibility and atomic import.
+- Added authenticated local controls and the xa-sweep skill for exact project/storage scan inspection, report export, page navigation, and desktop-inventory refresh.
+- Added catalog, HTTP authentication, storage aggregation/limits, desktop inventory, folder-tree pagination, and native UI integration regressions; native recycle validation remains skipped for this read-only version.
+- Excluded generated evidence and smoke-fixture trees from source recovery snapshots.
+- Recovery baseline: backups/snapshots/04f3a8f47ad6bb837a14461f7e29d3c2155f8eafe78e19db31f4788e8d42c897.json; additional revisions use content-addressed manifests.

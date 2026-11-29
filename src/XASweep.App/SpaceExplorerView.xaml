@@ -1,0 +1,22 @@
+<UserControl x:Class="XASweep.App.SpaceExplorerView" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Grid>
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="2*" MinHeight="100"/><RowDefinition Height="Auto"/><RowDefinition Height="3*" MinHeight="120"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <DockPanel Margin="0,0,0,9"><Button x:Name="UpButton" Content="↑ Up" Click="Up_Click" DockPanel.Dock="Left" IsEnabled="False"/><Button Content="Scan root" Click="Root_Click" DockPanel.Dock="Left"/><TextBox x:Name="Breadcrumb" IsReadOnly="True" Text="Choose a drive or folder to explore its storage."/></DockPanel>
+    <DockPanel Grid.Row="1" Margin="0,0,0,12"><TextBlock x:Name="MapHint" DockPanel.Dock="Right" Text="Click a block to explore" Foreground="#90A5C2" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="12,0,0,0"/><TextBlock x:Name="LocationSummary" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" Text="Folder totals and largest files"/></DockPanel>
+    <Border Grid.Row="2" Background="#111B2B" BorderBrush="#2A3B55" BorderThickness="1" CornerRadius="8" ClipToBounds="True"><Grid><Canvas x:Name="MapCanvas" SizeChanged="Map_SizeChanged" Margin="4"/><TextBlock x:Name="EmptyMap" Text="Scan a drive, folder or project to build the space map." Foreground="#90A5C2" HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="18"/></Grid></Border>
+    <TextBlock Grid.Row="3" Margin="0,9" TextWrapping="Wrap" Foreground="#90A5C2" FontSize="12" Text="Area = logical size. Folders include their contents. The list keeps smaller items accessible."/>
+    <TabControl Grid.Row="4" x:Name="SpaceTabs">
+      <TabItem Header="Folders &amp; files"><DataGrid x:Name="ChildrenGrid" Margin="0,7,0,0" IsReadOnly="True" MouseDoubleClick="Child_DoubleClick" KeyDown="Child_KeyDown" SelectionChanged="Child_Selected"><DataGrid.Columns>
+        <DataGridTextColumn Header="Folder / file" Binding="{Binding Name}" Width="*"/>
+        <DataGridTextColumn Header="Type" Binding="{Binding Kind}" Width="100"/>
+        <DataGridTextColumn Header="Size" Binding="{Binding Size}" SortMemberPath="Bytes" Width="145"/>
+        <DataGridTemplateColumn Header="Share of folder" SortMemberPath="Percent" Width="160"><DataGridTemplateColumn.CellTemplate><DataTemplate><Grid Margin="0,3"><ProgressBar Value="{Binding Percent}" Maximum="100" Background="#142137" Foreground="#457DD3" Height="20" BorderThickness="0"/><TextBlock Text="{Binding PercentText}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="11"/></Grid></DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+        <DataGridTextColumn Header="Files" Binding="{Binding FilesText}" SortMemberPath="Files" Width="115"/>
+        <DataGridTextColumn Header="Coverage" Binding="{Binding Coverage}" Width="90"/>
+      </DataGrid.Columns></DataGrid></TabItem>
+      <TabItem Header="Largest files"><DockPanel><TextBlock DockPanel.Dock="Top" Text="Largest retained file records in this folder. Totals include unlisted files; see Scan coverage." TextWrapping="Wrap" Foreground="#90A5C2" FontSize="12" Margin="8,6"/><DataGrid x:Name="LargestGrid" Margin="0,7,0,0" IsReadOnly="True" SelectionChanged="Largest_Selected"><DataGrid.Columns><DataGridTextColumn Header="File path" Binding="{Binding Path}" Width="*"/><DataGridTextColumn Header="Size" Binding="{Binding Size}" SortMemberPath="Bytes" Width="115"/><DataGridTextColumn Header="Modified" Binding="{Binding LastWriteUtc, StringFormat=yyyy-MM-dd}" Width="115"/></DataGrid.Columns></DataGrid></DockPanel></TabItem>
+      <TabItem Header="Scan coverage"><TextBox x:Name="Coverage" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="10"/></TabItem>
+    </TabControl>
+    <TextBlock x:Name="SelectionDetails" Grid.Row="5" Margin="0,9,0,0" TextWrapping="Wrap" Foreground="#A8BEDD" MaxHeight="60" Text="Double-click a folder row or click its map block to drill down."/>
+  </Grid>
+</UserControl>
